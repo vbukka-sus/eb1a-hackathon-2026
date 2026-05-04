@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EB1A Experts · Free Profile Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04080F;
+  --bg2: #060C18;
+  --s1: #091220;
+  --s2: #0D1A2C;
+  --s3: #132238;
+  --b1: rgba(255,255,255,.04);
+  --b2: rgba(255,255,255,.08);
+  --b3: rgba(255,255,255,.14);
+  --t1: #EEF4FF;
+  --t2: #8AAECE;
+  --t3: #4A6A8A;
+  --t4: #283C52;
+  --teal: #00C4B0;
+  --teal-d: rgba(0,196,176,.1);
+  --teal-b: rgba(0,196,176,.22);
+  --gold: #F0A830;
+  --gold-d: rgba(240,168,48,.1);
+  --red: #F05858;
+  --red-d: rgba(240,88,88,.1);
+  --red-b: rgba(240,88,88,.22);
+  --green: #34D399;
+  --green-d: rgba(52,211,153,.1);
+  --green-b: rgba(52,211,153,.22);
+  --amber: #F59E0B;
+  --purple: #A78BFA;
+  --purple-d: rgba(167,139,250,.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND ── */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(0,196,176,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(167,139,250,.05) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0,196,176,.03) 0%, transparent 70%);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ── LAYOUT ── */
+.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── NAV ── */
+nav {
+  padding: 18px 40px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--b1); backdrop-filter: blur(12px);
+  background: rgba(4,8,15,.6);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-logo {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--teal), #00857A);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 14px; font-weight: 500; color: #fff;
+  letter-spacing: -.5px;
+}
+.nav-name { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; color: var(--t1); }
+.nav-name em { color: var(--teal); font-style: normal; }
+.nav-tag {
+  font-size: 9px; padding: 3px 9px; border-radius: 100px;
+  background: var(--teal-d); color: var(--teal); border: 1px solid var(--teal-b);
+  font-family: 'DM Mono', monospace; letter-spacing: .06em;
+}
+
+/* ── HERO SECTION ── */
+.hero {
+  padding: 64px 40px 48px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 10px; color: var(--teal);
+  letter-spacing: .18em; text-transform: uppercase; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--teal-b);
+}
+.hero-title {
+  font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 52px);
+  font-weight: 300; line-height: 1.15; color: var(--t1);
+  max-width: 640px; margin-bottom: 16px;
+}
+.hero-title strong { font-weight: 500; color: var(--teal); }
+.hero-sub {
+  font-size: 15px; color: var(--t2); line-height: 1.7; max-width: 480px; margin-bottom: 32px;
+}
+.hero-stats {
+  display: flex; gap: 32px; align-items: center; justify-content: center;
+}
+.hero-stat { text-align: center; }
+.hero-stat-n {
+  font-family: 'Fraunces', serif; font-size: 28px; font-weight: 400; color: var(--teal);
+  line-height: 1;
+}
+.hero-stat-l { font-size: 11px; color: var(--t3); margin-top: 3px; }
+.hero-stat-sep { width: 1px; height: 32px; background: var(--b2); }
+
+/* ── MAIN CONTENT: two panels ── */
+.content {
+  flex: 1; padding: 0 40px 60px;
+  display: grid; grid-template-columns: 1fr 480px; gap: 28px; max-width: 1200px; margin: 0 auto; width: 100%;
+}
+
+/* ── LEFT: FORM PANEL ── */
+.form-panel {
+  background: var(--s1); border: 1px solid var(--b2);
+  border-radius: 20px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.fp-header {
+  padding: 22px 26px; border-bottom: 1px solid var(--b1);
+  background: linear-gradient(180deg, var(--s2), var(--s1));
+}
+.fp-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; color: var(--t1); margin-bottom: 4px; }
+.fp-sub { font-size: 12px; color: var(--t3); }
+.fp-body { padding: 24px 26px; flex: 1; overflow-y: auto; }
+
+/* ── STEPS INDICATOR ── */
+.steps-indicator {
+  display: flex; align-items: center; gap: 0; margin-bottom: 24px;
+}
+.si-step {
+  display: flex; align-items: center; gap: 7px; flex: 1;
+  position: relative;
+}
+.si-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; font-family: 'DM Mono', monospace;
+  flex-shrink: 0; transition: all .35s;
+  border: 1.5px solid var(--b2); background: var(--s2); color: var(--t3);
+}
+.si-dot.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.si-dot.done { background: var(--green-d); border-color: var(--green-b); color: var(--green); }
+.si-label { font-size: 10px; color: var(--t3); white-space: nowrap; }
+.si-label.active { color: var(--teal); }
+.si-label.done { color: var(--green); }
+.si-line { flex: 1; height: 1px; background: var(--b2); min-width: 10px; }
+.si-line.done { background: var(--green-b); }
+
+/* ── FORM FIELDS ── */
+.field { margin-bottom: 16px; }
+.field label {
+  display: block; font-size: 10px; color: var(--t3);
+  font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em;
+  margin-bottom: 6px;
+}
+.field label span { color: var(--red); margin-left: 2px; }
+.field input, .field select, .field textarea {
+  width: 100%; background: var(--s2); border: 1px solid var(--b2);
+  border-radius: 9px; padding: 10px 13px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  color: var(--t1); outline: none; transition: all .2s;
+  appearance: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,196,176,.08);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--t4); }
+.field select option { background: var(--s2); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-hint { font-size: 10px; color: var(--t4); margin-top: 4px; }
+
+/* ── UPLOAD AREA ── */
+.upload-area {
+  border: 1.5px dashed var(--b3); border-radius: 10px;
+  padding: 20px; text-align: center; cursor: pointer;
+  transition: all .2s; background: var(--s2);
+}
+.upload-area:hover { border-color: var(--teal); background: var(--teal-d); }
+.upload-area.uploaded { border-color: var(--green-b); background: var(--green-d); }
+.upload-icon { font-size: 22px; margin-bottom: 6px; }
+.upload-text { font-size: 12px; color: var(--t2); margin-bottom: 3px; }
+.upload-sub { font-size: 10px; color: var(--t3); font-family: 'DM Mono', monospace; }
+
+/* ── SUBMIT BUTTON ── */
+.submit-btn {
+  width: 100%; padding: 14px; border: none; border-radius: 11px;
+  background: linear-gradient(135deg, #006E62, var(--teal));
+  color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: all .2s; letter-spacing: .01em;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 20px;
+}
+.submit-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,196,176,.2); }
+.submit-btn:active { transform: none; }
+.submit-btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+
+/* ── FORM SECTIONS ── */
+.form-section { display: none; }
+.form-section.active { display: block; animation: fadeUp .3s ease-out; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ── AI SCORING SCREEN ── */
+.scoring-screen {
+  display: none; flex-direction: column; align-items: center;
+  justify-content: center; padding: 40px 26px; text-align: center; flex: 1;
+  min-height: 420px;
+}
+.scoring-screen.active { display: flex; }
+
+.score-spinner {
+  width: 72px; height: 72px; position: relative; margin-bottom: 24px;
+}
+.score-spinner svg { animation: spin 2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.score-spinner-inner {
+  position: absolute; inset: 8px;
+  background: linear-gradient(135deg, var(--teal), #006E62);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.scoring-title {
+  font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400;
+  color: var(--t1); margin-bottom: 10px;
+}
+.scoring-sub { font-size: 13px; color: var(--t3); margin-bottom: 28px; line-height: 1.6; }
+
+.scoring-steps { width: 100%; max-width: 320px; }
+.sc-step {
+  display: flex; align-items: center; gap: 10px; padding: 9px 0;
+  border-bottom: 1px solid var(--b1); font-size: 12px; color: var(--t3);
+  transition: all .3s;
+}
+.sc-step:last-child { border: none; }
+.sc-step.done { color: var(--t2); }
+.sc-step.running { color: var(--teal); }
+.sc-dot {
+  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; background: var(--b1); border: 1px solid var(--b2);
+  transition: all .3s;
+}
+.sc-dot.done { background: var(--green-d); border-color: var(--green-b); color: var(--green); }
+.sc-dot.running { background: var(--teal-d); border-color: var(--teal-b); color: var(--teal); animation: pulse-dot 1s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 0 rgba(0,196,176,.3)} 50%{box-shadow:0 0 0 5px rgba(0,196,176,0)} }
+
+/* ── RESULT: QUALIFIED ── */
+.result-qualified {
+  display: none; flex-direction: column; padding: 24px 26px;
+  animation: fadeUp .4s ease-out;
+}
+.result-qualified.active { display: flex; }
+
+.rq-score-ring {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 20px;
+  padding: 18px 20px; background: var(--green-d); border: 1px solid var(--green-b);
+  border-radius: 14px;
+}
+.rq-ring { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
+.rq-score-num {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--green);
+}
+.rq-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 400; color: var(--green); }
+.rq-sub { font-size: 12px; color: var(--t3); margin-top: 4px; line-height: 1.5; }
+
+.criteria-mini { margin-bottom: 20px; }
+.cm-title { font-size: 10px; color: var(--t3); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+.cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cm-item {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+  background: var(--s2); border: 1px solid var(--b1); border-radius: 8px;
+}
+.cm-bar { flex: 1; height: 3px; background: var(--b2); border-radius: 2px; overflow: hidden; }
+.cm-fill { height: 100%; border-radius: 2px; transition: width .8s ease; }
+.cm-label { font-size: 10px; color: var(--t2); width: 70px; flex-shrink: 0; }
+.cm-val { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--t3); width: 22px; text-align: right; }
+
+.calendar-section {
+  background: var(--s2); border: 1px solid var(--b2); border-radius: 14px;
+  overflow: hidden;
+}
+.cs-header {
+  padding: 14px 16px; border-bottom: 1px solid var(--b1);
+  display: flex; align-items: center; gap: 10px;
+}
+.cs-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, #5B21B6, var(--purple));
+  display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+}
+.cs-title { font-size: 13px; font-weight: 500; color: var(--t1); }
+.cs-sub { font-size: 10px; color: var(--t3); }
+.cs-body { padding: 14px 16px; }
+.cal-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin-bottom: 14px; }
+.cal-slot {
+  padding: 8px 4px; text-align: center; border-radius: 7px;
+  border: 1px solid var(--b2); background: var(--s3);
+  font-size: 10px; color: var(--t2); cursor: pointer; transition: all .15s;
+}
+.cal-slot:hover { background: var(--teal-d); border-color: var(--teal-b); color: var(--teal); }
+.cal-slot.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+.cal-slot.disabled { opacity: .3; cursor: default; }
+.cal-slot-day { font-family: 'DM Mono', monospace; font-size: 9px; color: inherit; margin-bottom: 2px; }
+.cal-book-btn {
+  width: 100%; padding: 11px; border: none; border-radius: 9px;
+  background: linear-gradient(90deg, #5B21B6, var(--purple));
+  color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .2s;
+}
+.cal-book-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+/* ── RESULT: REJECTED ── */
+.result-rejected {
+  display: none; flex-direction: column; align-items: center;
+  padding: 40px 26px; text-align: center;
+  animation: fadeUp .4s ease-out;
+}
+.result-rejected.active { display: flex; }
+.rr-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--amber-d, rgba(245,158,11,.1)); border: 1px solid rgba(245,158,11,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 20px;
+}
+.rr-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--t1); margin-bottom: 10px; }
+.rr-sub { font-size: 13px; color: var(--t3); line-height: 1.7; margin-bottom: 20px; max-width: 320px; }
+.rr-score-badge {
+  padding: 8px 20px; border-radius: 100px; margin-bottom: 20px;
+  background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.25);
+  font-family: 'DM Mono', monospace; font-size: 13px; color: var(--amber);
+}
+.rr-gaps { width: 100%; margin-bottom: 20px; }
+.rr-gap-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  background: var(--s2); border: 1px solid var(--b1); border-radius: 8px;
+  margin-bottom: 6px; text-align: left;
+}
+.rr-gap-icon { font-size: 13px; flex-shrink: 0; }
+.rr-gap-text { font-size: 11px; color: var(--t3); line-height: 1.4; }
+.rr-gap-text strong { color: var(--t2); }
+.rr-nurture {
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--b2);
+  background: var(--s2); width: 100%; text-align: left;
+}
+.rr-nurture-title { font-size: 12px; font-weight: 500; color: var(--t1); margin-bottom: 6px; }
+.rr-nurture-sub { font-size: 11px; color: var(--t3); line-height: 1.6; }
+
+/* ── RIGHT: FLOW PANEL ── */
+.flow-panel { display: flex; flex-direction: column; gap: 12px; }
+
+.flow-card {
+  background: var(--s1); border: 1px solid var(--b2); border-radius: 16px;
+  padding: 18px 20px; position: relative; overflow: hidden;
+  transition: border-color .3s;
+}
+.flow-card.active-step {
+  border-color: var(--teal-b);
+  box-shadow: 0 0 0 1px var(--teal-b), 0 8px 32px rgba(0,196,176,.06);
+}
+.flow-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: transparent; transition: background .3s;
+}
+.flow-card.active-step::before { background: linear-gradient(90deg, transparent, var(--teal), transparent); }
+
+.fc-phase {
+  font-size: 8px; font-family: 'DM Mono', monospace; text-transform: uppercase;
+  letter-spacing: .14em; color: var(--t4); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.fc-phase-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--t4); transition: background .3s;
+}
+.flow-card.active-step .fc-phase-dot { background: var(--teal); animation: pulse-dot 1.5s ease-in-out infinite; }
+.flow-card.done-step .fc-phase-dot { background: var(--green); }
+
+.fc-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.fc-icon {
+  width: 40px; height: 40px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.fc-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; color: var(--t1); line-height: 1.3; }
+.fc-sub { font-size: 11px; color: var(--t3); margin-top: 3px; }
+
+.fc-items { display: flex; flex-direction: column; gap: 5px; }
+.fc-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 6px 9px;
+  background: var(--b1); border-radius: 7px; font-size: 11px; color: var(--t3);
+}
+.fc-item-dot {
+  width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; margin-top: 1px;
+}
+
+.status-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; border-radius: 8px; margin-top: 12px;
+  background: var(--b1);
+}
+.sb-label { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--t4); }
+.sb-status { font-size: 9px; padding: 2px 9px; border-radius: 100px; font-family: 'DM Mono', monospace; }
+.sb-status.waiting { background: var(--b2); color: var(--t4); }
+.sb-status.active { background: var(--teal-d); color: var(--teal); border: 1px solid var(--teal-b); }
+.sb-status.done { background: var(--green-d); color: var(--green); border: 1px solid var(--green-b); }
+
+/* ── GATE CARD ── */
+.gate-decision {
+  padding: 14px 16px; border-radius: 11px; margin-top: 10px;
+  display: none;
+}
+.gate-decision.show { display: block; animation: fadeUp .3s ease-out; }
+.gate-decision.pass { background: var(--green-d); border: 1px solid var(--green-b); }
+.gate-decision.fail { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.2); }
+.gd-title { font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+.gd-sub { font-size: 11px; line-height: 1.5; }
+
+/* ── DEMO LABEL ── */
+.demo-strip {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  padding: 8px 20px; background: var(--s2); border-top: 1px solid var(--b2);
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+}
+.demo-label {
+  font-size: 10px; color: var(--t3); font-family: 'DM Mono', monospace;
+  letter-spacing: .06em;
+}
+.demo-btns { display: flex; gap: 8px; }
+.demo-btn {
+  padding: 5px 14px; border-radius: 6px; border: 1px solid var(--b2);
+  background: var(--s3); color: var(--t2); font-family: 'DM Sans', sans-serif;
+  font-size: 11px; cursor: pointer; transition: all .15s;
+}
+.demo-btn:hover { background: var(--b2); color: var(--t1); }
+.demo-btn.active-demo { background: var(--teal-d); color: var(--teal); border-color: var(--teal-b); }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--b2); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<div class="page">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">E</div>
+    <div class="nav-name"><em>EB1A</em> Experts</div>
+  </div>
+  <div class="nav-tag">Free Assessment</div>
+  <div style="font-size:11px;color:var(--t4);font-family:'DM Mono',monospace">300+ approvals · Internal demo</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Free Profile Assessment</div>
+  <h1 class="hero-title">Find out if you qualify for an<br><strong>EB-1A Green Card</strong></h1>
+  <p class="hero-sub">Fill in your profile below. Our AI analyses your LinkedIn and experience in seconds — and only connects you with our team if you're a strong fit.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-n">300+</div>
+      <div class="hero-stat-l">Approvals</div>
+    </div>
+    <div class="hero-stat-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">&lt;10s</div>
+      <div class="hero-stat-l">AI analysis</div>
+    </div>
+    <div class="hero-stat-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">7+</div>
+      <div class="hero-stat-l">Yrs exp needed</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <!-- LEFT: FORM PANEL -->
+  <div class="form-panel" id="form-panel">
+    <div class="fp-header">
+      <div class="fp-title">Your Profile</div>
+      <div class="fp-sub">Takes 3 minutes · All information is confidential</div>
+    </div>
+    <div class="fp-body" id="fp-body">
+
+      <!-- STEPS INDICATOR -->
+      <div class="steps-indicator" id="steps-indicator">
+        <div class="si-step">
+          <div class="si-dot active" id="dot-1">1</div>
+          <div class="si-label active" id="lbl-1">Your info</div>
+        </div>
+        <div class="si-line" id="line-1"></div>
+        <div class="si-step">
+          <div class="si-dot" id="dot-2">2</div>
+          <div class="si-label" id="lbl-2">Experience</div>
+        </div>
+        <div class="si-line" id="line-2"></div>
+        <div class="si-step">
+          <div class="si-dot" id="dot-3">🤖</div>
+          <div class="si-label" id="lbl-3">AI Score</div>
+        </div>
+        <div class="si-line" id="line-3"></div>
+        <div class="si-step">
+          <div class="si-dot" id="dot-4">📅</div>
+          <div class="si-label" id="lbl-4">Book Call</div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: Personal Info -->
+      <div class="form-section active" id="section-1">
+        <div class="field-row">
+          <div class="field">
+            <label>First Name <span>*</span></label>
+            <input type="text" placeholder="Arjun" id="f-name">
+          </div>
+          <div class="field">
+            <label>Last Name <span>*</span></label>
+            <input type="text" placeholder="Pillai" id="f-lname">
+          </div>
+        </div>
+        <div class="field">
+          <label>Email Address <span>*</span></label>
+          <input type="email" placeholder="arjun@company.com" id="f-email">
+        </div>
+        <div class="field">
+          <label>Phone (WhatsApp preferred) <span>*</span></label>
+          <input type="tel" placeholder="+1 415 000 0000" id="f-phone">
+        </div>
+        <div class="field">
+          <label>LinkedIn Profile URL <span>*</span></label>
+          <input type="url" placeholder="linkedin.com/in/yourname" id="f-linkedin">
+          <div class="field-hint">This is how the AI reads your experience and achievements</div>
+        </div>
+        <div class="field">
+          <label>How did you hear about us?</label>
+          <select id="f-source">
+            <option value="">Select…</option>
+            <option>LinkedIn</option>
+            <option>Google</option>
+            <option>Instagram / Facebook</option>
+            <option>Referral</option>
+            <option>Webinar</option>
+          </select>
+        </div>
+        <button class="submit-btn" onclick="goToSection(2)">
+          Continue <span>→</span>
+        </button>
+      </div>
+
+      <!-- SECTION 2: Experience -->
+      <div class="form-section" id="section-2">
+        <div class="field">
+          <label>Current Company <span>*</span></label>
+          <input type="text" placeholder="e.g. Google, Apple, Stripe…" id="f-company">
+        </div>
+        <div class="field">
+          <label>Current Job Title <span>*</span></label>
+          <input type="text" placeholder="e.g. Senior Software Engineer" id="f-role">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Years in Tech / IT <span>*</span></label>
+            <select id="f-exp">
+              <option value="">Select…</option>
+              <option value="2">2–3 years</option>
+              <option value="4">4–5 years</option>
+              <option value="6">6 years</option>
+              <option value="7">7–8 years</option>
+              <option value="9">9–10 years</option>
+              <option value="11">11+ years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Visa type interested in</label>
+            <select id="f-visa">
+              <option value="">Select…</option>
+              <option value="EB1A">EB-1A Green Card</option>
+              <option value="O1A">O-1A Work Visa</option>
+              <option value="EB2NIW">EB-2 NIW Green Card</option>
+              <option value="unsure">Not sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Have you previously filed an I-140?</label>
+          <select id="f-prior">
+            <option value="">Select…</option>
+            <option>No prior filing</option>
+            <option>EB-2 filed previously</option>
+            <option>EB-3 filed previously</option>
+            <option>Pending petition</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Resume / Achievements</label>
+          <div class="upload-area" id="upload-area" onclick="simulateUpload()">
+            <div class="upload-icon" id="upload-icon">📄</div>
+            <div class="upload-text" id="upload-text">Click to upload resume or achievements</div>
+            <div class="upload-sub">PDF or DOC · Max 5MB</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <button class="submit-btn" style="flex:.35;background:none;border:1px solid var(--b2);color:var(--t2)" onclick="goToSection(1)">← Back</button>
+          <button class="submit-btn" style="flex:1" onclick="startScoring()" id="submit-main">
+            Submit & Get My Score ⚡
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SCORING SCREEN -->
+    <div class="scoring-screen" id="scoring-screen">
+      <div class="score-spinner">
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(0,196,176,.12)" stroke-width="4"/>
+          <circle cx="36" cy="36" r="30" fill="none" stroke="var(--teal)" stroke-width="4"
+            stroke-dasharray="45 145" stroke-linecap="round"/>
+        </svg>
+        <div class="score-spinner-inner">🤖</div>
+      </div>
+      <div class="scoring-title">Analysing your profile</div>
+      <div class="scoring-sub">Our AI is reading your LinkedIn and<br>checking all 8 EB1A criteria right now</div>
+      <div class="scoring-steps">
+        <div class="sc-step" id="sc1">
+          <div class="sc-dot" id="sc1-dot">·</div>
+          Reading LinkedIn profile…
+        </div>
+        <div class="sc-step" id="sc2">
+          <div class="sc-dot" id="sc2-dot">·</div>
+          Parsing resume and documents…
+        </div>
+        <div class="sc-step" id="sc3">
+          <div class="sc-dot" id="sc3-dot">·</div>
+          Scoring 8 EB1A criteria…
+        </div>
+        <div class="sc-step" id="sc4">
+          <div class="sc-dot" id="sc4-dot">·</div>
+          Checking eligibility thresholds…
+        </div>
+        <div class="sc-step" id="sc5">
+          <div class="sc-dot" id="sc5-dot">·</div>
+          Generating your report…
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT: QUALIFIED -->
+    <div class="result-qualified" id="result-qualified">
+      <div class="rq-score-ring">
+        <div class="rq-ring">
+          <svg width="70" height="70" viewBox="0 0 70 70">
+            <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(52,211,153,.15)" stroke-width="5"/>
+            <circle cx="35" cy="35" r="28" fill="none" stroke="var(--green)" stroke-width="5"
+              id="score-arc" stroke-dasharray="0 176" stroke-linecap="round"
+              transform="rotate(-90 35 35)"/>
+          </svg>
+          <div class="rq-score-num" id="score-display">0</div>
+        </div>
+        <div>
+          <div class="rq-title">✓ You qualify for a consultation</div>
+          <div class="rq-sub" id="qual-sub">Strong profile. Calendar unlocked below — book your free discovery call.</div>
+        </div>
+      </div>
+
+      <div class="criteria-mini">
+        <div class="cm-title">Criteria snapshot</div>
+        <div class="cm-grid" id="criteria-grid"></div>
+      </div>
+
+      <div class="calendar-section">
+        <div class="cs-header">
+          <div class="cs-icon">📅</div>
+          <div>
+            <div class="cs-title">Book your free discovery call</div>
+            <div class="cs-sub">30 min · Video call · With a senior EB1A specialist</div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <div style="font-size:10px;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:8px">MAY 2026 — AVAILABLE SLOTS</div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <button class="cal-book-btn" id="book-btn" onclick="bookCall()">Book this slot →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT: REJECTED -->
+    <div class="result-rejected" id="result-rejected">
+      <div class="rr-icon">⏳</div>
+      <div class="rr-title">Not quite ready yet</div>
+      <div class="rr-score-badge" id="rej-score-badge">Score: — / 100</div>
+      <div class="rr-sub">Based on your current profile, we don't think we'd be able to win your EB1A case right now. Here's what's holding it back:</div>
+      <div class="rr-gaps" id="rr-gaps"></div>
+      <div class="rr-nurture">
+        <div class="rr-nurture-title">What happens next</div>
+        <div class="rr-nurture-sub">We'll send you a personalised roadmap to get your profile to the required level. Once you've built the missing criteria, come back and your score will be higher. We've helped hundreds of clients go from "not ready" to approved.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: FLOW PANEL -->
+  <div class="flow-panel">
+
+    <!-- CARD 1: FORM -->
+    <div class="flow-card active-step" id="flow-card-1">
+      <div class="fc-phase">
+        <div class="fc-phase-dot"></div>
+        Phase 1 — Client fills profile
+      </div>
+      <div class="fc-header">
+        <div class="fc-icon" style="background:var(--teal-d);border:1px solid var(--teal-b)">📝</div>
+        <div>
+          <div class="fc-title">Profile Assessment Form</div>
+          <div class="fc-sub">Collects everything the AI needs to score accurately</div>
+        </div>
+      </div>
+      <div class="fc-items">
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--teal-d);color:var(--teal)">→</div>
+          Name, email, phone, LinkedIn URL (required)
+        </div>
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--teal-d);color:var(--teal)">→</div>
+          Company, job title, years of experience
+        </div>
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--teal-d);color:var(--teal)">→</div>
+          Resume / achievements upload (optional but improves score)
+        </div>
+      </div>
+      <div class="status-bar">
+        <div class="sb-label">Form status</div>
+        <div class="sb-status active" id="form-status">● IN PROGRESS</div>
+      </div>
+    </div>
+
+    <!-- CARD 2: AI GATE -->
+    <div class="flow-card" id="flow-card-2">
+      <div class="fc-phase">
+        <div class="fc-phase-dot"></div>
+        Phase 2 — AI Gate (automatic)
+      </div>
+      <div class="fc-header">
+        <div class="fc-icon" style="background:var(--purple-d);border:1px solid rgba(167,139,250,.2)">🤖</div>
+        <div>
+          <div class="fc-title">AI Qualification Score</div>
+          <div class="fc-sub">Fires on form submit. Completes in under 10 seconds.</div>
+        </div>
+      </div>
+      <div class="fc-items">
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--purple-d);color:var(--purple)">1</div>
+          LinkedIn scraped → role, company, exp, publications
+        </div>
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--purple-d);color:var(--purple)">2</div>
+          Resume parsed → contributions, leadership, salary
+        </div>
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--purple-d);color:var(--purple)">3</div>
+          8 EB1A criteria scored → 0 to 100 total
+        </div>
+      </div>
+      <div class="gate-decision" id="gate-pass">
+        <div class="gd-title" style="color:var(--green)">✓ Score ≥ 65 — Calendar unlocked</div>
+        <div class="gd-sub" style="color:var(--t3)">Client can now book a discovery call. Assigned to BDM via round-robin automatically.</div>
+      </div>
+      <div class="gate-decision" id="gate-fail">
+        <div class="gd-title" style="color:var(--amber)">⏳ Score &lt; 65 — Calendar blocked</div>
+        <div class="gd-sub" style="color:var(--t3)">Client sees a personalised rejection with gaps explained. Added to HubSpot nurture sequence. No Bhanu review needed.</div>
+      </div>
+      <div class="status-bar">
+        <div class="sb-label">AI Gate</div>
+        <div class="sb-status waiting" id="gate-status">WAITING</div>
+      </div>
+    </div>
+
+    <!-- CARD 3: SALES -->
+    <div class="flow-card" id="flow-card-3">
+      <div class="fc-phase">
+        <div class="fc-phase-dot"></div>
+        Phase 3 — Sales Dashboard
+      </div>
+      <div class="fc-header">
+        <div class="fc-icon" style="background:var(--gold-d);border:1px solid rgba(240,168,48,.2)">📞</div>
+        <div>
+          <div class="fc-title">Lead reaches BDM</div>
+          <div class="fc-sub">Only if qualified. With score already attached.</div>
+        </div>
+      </div>
+      <div class="fc-items">
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--gold-d);color:var(--gold)">→</div>
+          Calendly booking triggers webhook to Sales Dashboard
+        </div>
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--gold-d);color:var(--gold)">→</div>
+          BDM gets WhatsApp alert with name, company, score
+        </div>
+        <div class="fc-item">
+          <div class="fc-item-dot" style="background:var(--gold-d);color:var(--gold)">→</div>
+          Round-robin auto-assigns. Bhanu = zero review needed.
+        </div>
+      </div>
+      <div class="status-bar">
+        <div class="sb-label">Sales Dashboard</div>
+        <div class="sb-status waiting" id="sales-status">WAITING</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- DEMO STRIP -->
+<div class="demo-strip">
+  <div class="demo-label">DEMO MODE — Try both outcomes:</div>
+  <div class="demo-btns">
+    <button class="demo-btn active-demo" id="btn-pass" onclick="setDemoMode('pass')">✓ Simulate qualified lead (score 81)</button>
+    <button class="demo-btn" id="btn-fail" onclick="setDemoMode('fail')">⏳ Simulate rejected lead (score 44)</button>
+    <button class="demo-btn" onclick="resetForm()">↺ Reset form</button>
+  </div>
+</div>
+
+<script>
+let demoMode = 'pass';
+let currentSection = 1;
+let calSelected = null;
+
+// Demo mode toggle
+function setDemoMode(mode) {
+  demoMode = mode;
+  document.getElementById('btn-pass').className = 'demo-btn' + (mode === 'pass' ? ' active-demo' : '');
+  document.getElementById('btn-fail').className = 'demo-btn' + (mode === 'fail' ? ' active-demo' : '');
+}
+
+// Section nav
+function goToSection(n) {
+  document.getElementById('section-' + currentSection).classList.remove('active');
+  currentSection = n;
+  document.getElementById('section-' + n).classList.add('active');
+  updateStepIndicator(n);
+}
+
+function updateStepIndicator(n) {
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('dot-' + i);
+    const lbl = document.getElementById('lbl-' + i);
+    if (dot && lbl) {
+      dot.className = 'si-dot' + (i === n ? ' active' : i < n ? ' done' : '');
+      lbl.className = 'si-label' + (i === n ? ' active' : i < n ? ' done' : '');
+      if (i < n) dot.textContent = '✓';
+      else if (i === 1) dot.textContent = '1';
+      else if (i === 2) dot.textContent = '2';
+    }
+    const line = document.getElementById('line-' + i);
+    if (line) line.className = 'si-line' + (i < n ? ' done' : '');
+  }
+}
+
+// Simulate upload
+function simulateUpload() {
+  const area = document.getElementById('upload-area');
+  area.classList.add('uploaded');
+  document.getElementById('upload-icon').textContent = '✓';
+  document.getElementById('upload-text').textContent = 'resume_arjun_pillai.pdf uploaded';
+  document.getElementById('upload-text').style.color = 'var(--green)';
+}
+
+// Start scoring
+function startScoring() {
+  // Hide form sections, show scoring screen
+  document.getElementById('section-1').classList.remove('active');
+  document.getElementById('section-2').classList.remove('active');
+  document.getElementById('steps-indicator').style.display = 'none';
+  document.getElementById('scoring-screen').classList.add('active');
+
+  // Update flow cards
+  setFlowCard(1, 'done');
+  setFlowCard(2, 'active');
+  document.getElementById('form-status').className = 'sb-status done';
+  document.getElementById('form-status').textContent = '✓ SUBMITTED';
+  document.getElementById('gate-status').className = 'sb-status active';
+  document.getElementById('gate-status').textContent = '● RUNNING';
+
+  // Run scoring steps
+  const steps = ['sc1','sc2','sc3','sc4','sc5'];
+  const times = [600, 1400, 2300, 3000, 3700];
+
+  steps.forEach((id, i) => {
+    setTimeout(() => {
+      const step = document.getElementById(id);
+      const dot = document.getElementById(id + '-dot');
+      step.className = 'sc-step running';
+      dot.className = 'sc-dot running';
+      dot.textContent = '▶';
+      if (i > 0) {
+        const prev = document.getElementById(steps[i-1]);
+        const prevDot = document.getElementById(steps[i-1] + '-dot');
+        prev.className = 'sc-step done';
+        prevDot.className = 'sc-dot done';
+        prevDot.textContent = '✓';
+      }
+    }, times[i]);
+  });
+
+  // Show result after all steps
+  setTimeout(() => {
+    const lastDot = document.getElementById('sc5-dot');
+    lastDot.className = 'sc-dot done';
+    lastDot.textContent = '✓';
+    document.getElementById('sc5').className = 'sc-step done';
+
+    setTimeout(() => {
+      document.getElementById('scoring-screen').classList.remove('active');
+      showResult();
+    }, 500);
+  }, times[times.length - 1] + 600);
+}
+
+function showResult() {
+  if (demoMode === 'pass') {
+    showQualified();
+  } else {
+    showRejected();
+  }
+}
+
+// QUALIFIED result
+function showQualified() {
+  const score = 81;
+  document.getElementById('result-qualified').classList.add('active');
+
+  // Update flow cards
+  setFlowCard(2, 'done');
+  setFlowCard(3, 'active');
+  document.getElementById('gate-status').className = 'sb-status done';
+  document.getElementById('gate-status').textContent = '✓ SCORE 81 · QUALIFIED';
+  document.getElementById('sales-status').className = 'sb-status active';
+  document.getElementById('sales-status').textContent = '● LEAD ARRIVING';
+
+  document.getElementById('gate-pass').classList.add('show');
+  updateStepIndicator(4);
+
+  // Animate score ring
+  const arc = document.getElementById('score-arc');
+  const display = document.getElementById('score-display');
+  const circumference = 2 * Math.PI * 28;
+  let current = 0;
+  const interval = setInterval(() => {
+    current += 2;
+    if (current >= score) { current = score; clearInterval(interval); }
+    const dashVal = (circumference * current / 100);
+    arc.setAttribute('stroke-dasharray', dashVal + ' ' + (circumference - dashVal));
+    display.textContent = current;
+  }, 20);
+
+  // Criteria grid
+  const criteria = [
+    {label:'Experience',val:9,max:10,col:'var(--green)'},
+    {label:'Company',val:9,max:10,col:'var(--teal)'},
+    {label:'Tech Role',val:10,max:10,col:'var(--teal)'},
+    {label:'Publications',val:4,max:10,col:'var(--amber)'},
+    {label:'Judging',val:6,max:10,col:'var(--purple)'},
+    {label:'Contributions',val:7,max:10,col:'var(--teal)'},
+    {label:'Leadership',val:8,max:10,col:'var(--green)'},
+    {label:'Salary',val:8,max:10,col:'var(--green)'},
+  ];
+  const grid = document.getElementById('criteria-grid');
+  grid.innerHTML = criteria.map(c => `
+    <div class="cm-item">
+      <div class="cm-label">${c.label}</div>
+      <div class="cm-bar"><div class="cm-fill" style="width:${c.val/c.max*100}%;background:${c.col}" id="cf-${c.label}"></div></div>
+      <div class="cm-val" style="color:${c.val>=8?'var(--green)':c.val>=5?'var(--amber)':'var(--red)'}">${c.val}</div>
+    </div>`).join('');
+
+  // Calendar
+  const slots = [
+    {day:'MON',date:'May 5',time:'10:00',avail:true},
+    {day:'MON',date:'May 5',time:'14:00',avail:true},
+    {day:'TUE',date:'May 6',time:'11:00',avail:true},
+    {day:'TUE',date:'May 6',time:'16:00',avail:false},
+    {day:'WED',date:'May 7',time:'09:00',avail:true},
+    {day:'WED',date:'May 7',time:'15:00',avail:true},
+    {day:'THU',date:'May 8',time:'10:00',avail:true},
+    {day:'THU',date:'May 8',time:'13:00',avail:false},
+    {day:'FRI',date:'May 9',time:'11:00',avail:true},
+    {day:'FRI',date:'May 9',time:'14:00',avail:true},
+  ];
+  const cal = document.getElementById('cal-grid');
+  cal.innerHTML = slots.map((s, i) => `
+    <div class="cal-slot${!s.avail?' disabled':''}" id="slot-${i}" onclick="${s.avail?`selectSlot(${i})`:''}">
+      <div class="cal-slot-day">${s.day}</div>
+      <div style="font-size:9px;margin-bottom:1px">${s.date}</div>
+      <div style="font-size:11px;font-weight:500">${s.time}</div>
+    </div>`).join('');
+  selectSlot(0);
+
+  // Sales dashboard update
+  setTimeout(() => {
+    document.getElementById('sales-status').textContent = '✓ LEAD IN DASHBOARD';
+    document.getElementById('sales-status').className = 'sb-status done';
+  }, 2500);
+}
+
+function selectSlot(i) {
+  document.querySelectorAll('.cal-slot').forEach(s => s.classList.remove('sel'));
+  const el = document.getElementById('slot-' + i);
+  if (el) { el.classList.add('sel'); calSelected = i; }
+}
+
+function bookCall() {
+  const btn = document.getElementById('book-btn');
+  btn.textContent = '✓ Call booked! Check your email.';
+  btn.style.background = 'var(--green-d)';
+  btn.style.color = 'var(--green)';
+  btn.style.border = '1px solid var(--green-b)';
+  btn.style.cursor = 'default';
+}
+
+// REJECTED result
+function showRejected() {
+  const score = 44;
+  document.getElementById('result-rejected').classList.add('active');
+
+  setFlowCard(2, 'done');
+  document.getElementById('gate-status').className = 'sb-status';
+  document.getElementById('gate-status').style.background = 'rgba(245,158,11,.1)';
+  document.getElementById('gate-status').style.color = 'var(--amber)';
+  document.getElementById('gate-status').style.border = '1px solid rgba(245,158,11,.25)';
+  document.getElementById('gate-status').textContent = '⏳ SCORE 44 · NOT ELIGIBLE';
+
+  document.getElementById('gate-fail').classList.add('show');
+  document.getElementById('rej-score-badge').textContent = 'Score: 44 / 100 · Threshold: 65';
+
+  updateStepIndicator(3);
+
+  const gaps = [
+    {icon:'⏱', title:'Experience gap', desc:'<strong>6 years found</strong> — EB1A requires 7+ years in tech. You\'re one year away.'},
+    {icon:'📄', title:'No publications', desc:'No papers or research found. EB1A looks for evidence of expertise beyond your job title.'},
+    {icon:'⚖️', title:'No judging activity', desc:'Conference reviewer, hackathon judge, or grant committee roles would strengthen your case significantly.'},
+  ];
+  document.getElementById('rr-gaps').innerHTML = gaps.map(g => `
+    <div class="rr-gap-item">
+      <div class="rr-gap-icon">${g.icon}</div>
+      <div class="rr-gap-text"><strong>${g.title}</strong><br>${g.desc}</div>
+    </div>`).join('');
+}
+
+// Flow card state management
+function setFlowCard(n, state) {
+  const card = document.getElementById('flow-card-' + n);
+  card.className = 'flow-card';
+  if (state === 'active') card.classList.add('active-step');
+  if (state === 'done') card.classList.add('done-step');
+  const dot = card.querySelector('.fc-phase-dot');
+  if (dot) {
+    dot.style.background = state === 'active' ? 'var(--teal)' : state === 'done' ? 'var(--green)' : 'var(--t4)';
+    if (state === 'active') dot.style.animation = 'pulse-dot 1.5s ease-in-out infinite';
+    else dot.style.animation = 'none';
+  }
+}
+
+// Reset
+function resetForm() {
+  location.reload();
+}
+
+// Calendar grid (10 cols → 5 each row is fine for compact)
+document.getElementById('cal-grid') && (document.getElementById('cal-grid').style.gridTemplateColumns = 'repeat(5,1fr)');
+</script>
+</body>
+</html>
